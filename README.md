@@ -18,12 +18,12 @@ An AI-powered note-taking application that helps users organize, search, and int
 **Database:** DynamoDB
 **Authentication:** AWS Cognito
 **Vector Database:** Pinecone
-**AI:** Gemini API
+**AI:** Groq and MiniLM
 
 ## How It Works
 
 1. Users create and store notes securely.
-2. Notes are converted into vector embeddings using Gemini.
+2. Notes are converted into vector embeddings using MiniLM.
 3. Embeddings are stored in Pinecone for semantic retrieval.
 4. When a user searches, VoxNote retrieves the most relevant notes based on meaning and context.
 5. AI-powered features can summarize and surface relevant information from the user's notes.
@@ -40,7 +40,9 @@ Node.js Backend
        │
        ├── DynamoDB → Note & User Data
        │
-       ├── Gemini API → Embeddings & AI Features
+       ├── Groq → AI Features
+       │
+       ├── MiniLM → Embeddings
        │
        └── Pinecone → Vector Search
 ```
@@ -48,7 +50,7 @@ Node.js Backend
 ## Key Highlights
 
 * Built **10+ REST APIs** for core application workflows.
-* Implemented semantic search using **Gemini embeddings and Pinecone vector search**.
+* Implemented semantic search using **MiniLM embeddings and Pinecone vector search**.
 * Designed user-scoped data models and retrieval to ensure users access only their own notes.
 * Added AI-powered summarization and contextual retrieval to reduce manual search effort.
 
@@ -59,32 +61,14 @@ Node.js Backend
 * Node.js
 * npm
 * AWS Cognito configuration
-* Gemini API key
+* Groq API key and model
 * Pinecone API key
 
 ### Installation
 
-```bash
-git clone <your-repository-url>
-cd voxnote
-npm install
-```
+Install dependencies in both `backend` and `frontend` with `npm install`. Copy `backend/.env.example` to `backend/.env` and fill in the required values. Set `NEXT_PUBLIC_API_URL` in the frontend environment.
 
-Create a `.env` file and configure the required environment variables:
-
-```env
-GEMINI_API_KEY=
-PINECONE_API_KEY=
-AWS_COGNITO_REGION=
-AWS_COGNITO_USER_POOL_ID=
-AWS_COGNITO_CLIENT_ID=
-```
-
-Start the application:
-
-```bash
-npm run dev
-```
+Run `npm run dev` in each directory.
 
 ## Future Improvements
 
@@ -93,3 +77,13 @@ npm run dev
 * Document and file uploads
 * Note sharing and collaboration
 * Advanced AI agents for knowledge management
+
+Sign in to access the dashboard at /app. Each saved note has its own page at /app/notes/<noteId>.
+
+## Production configuration
+
+Keep your existing AWS, Cognito, Pinecone and Supabase settings. Set `GROQ_API_KEY` and `GROQ_MODEL` on the backend and redeploy. Use the exact [chat model ID](https://console.groq.com/docs/models) available to your Groq account.
+
+Summaries and quizzes send the supplied note text to Groq. Note Q&A sends the question and matching passages from Pinecone. Embeddings still use MiniLM.
+
+See backend/.env.example for the variable names. The frontend uses NEXT_PUBLIC_API_URL for the backend URL.
