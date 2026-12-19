@@ -81,38 +81,38 @@ export default function Profile() {
         <div className="h-[calc(100vh-200px)] md:h-screen flex justify-center px-4 md:px-6 py-4 md:py-8">
             <div className="w-full max-w-md space-y-6">
                 <div className="flex items-center gap-4">
-                    <div className="w-16 h-16 rounded-2xl bg-[#2D2B28] flex items-center justify-center shadow-[4px_4px_0px_0px_#4ECDC4]">
-                        <User size={32} className="text-[#FAF5EE]" strokeWidth={2} />
+                    <div className="w-16 h-16 rounded-2xl bg-[#24233C] flex items-center justify-center ">
+                        <User size={32} className="text-[#F8F8FC]" strokeWidth={2} />
                     </div>
                     <div>
-                        <h1 className="text-3xl font-black text-[#2D2B28] uppercase tracking-wide leading-none">Settings</h1>
-                        <p className="text-sm font-bold text-[#2D2B28]/60 mt-1">Manage your account</p>
+                        <h1 className="text-3xl font-bold text-[#24233C]  leading-none">Settings</h1>
+                        <p className="text-sm font-bold text-[#24233C]/60 mt-1">Manage your account</p>
                     </div>
                 </div>
 
-                <div className="bg-[#E6F9F5] border-2 border-[#2D2B28] rounded-3xl p-6 shadow-[6px_6px_0px_0px_#2D2B28] relative overflow-hidden">
+                <div className="bg-[#EFECFF] border border-[#e6e5ee] rounded-3xl p-6  relative overflow-hidden">
                     <div className="absolute top-0 right-0 p-3 opacity-10">
-                        <Mail size={80} className="text-[#2D2B28]" />
+                        <Mail size={80} className="text-[#24233C]" />
                     </div>
-                    <p className="text-xs uppercase tracking-widest text-[#2D2B28] mb-2 font-black">
+                    <p className="text-xs  text-[#24233C] mb-2 font-bold">
                         Email Address
                     </p>
-                    <p className="text-lg text-[#2D2B28] font-bold break-all relative z-10">{user.user.email}</p>
+                    <p className="text-lg text-[#24233C] font-bold break-all relative z-10">{user.user.email}</p>
                 </div>
 
-                <div className="bg-[#FFF9E6] border-2 border-[#2D2B28] rounded-3xl p-6 md:p-8 space-y-5 shadow-[6px_6px_0px_0px_#2D2B28]">
+                <div className="bg-[#FFFFFF] border border-[#e6e5ee] rounded-3xl p-6 md:p-8 space-y-5 ">
                     <div className="flex items-center gap-3 mb-2">
-                        <div className="p-2 bg-[#2D2B28] rounded-lg">
-                            <Lock size={18} className="text-[#FFF9E6]" strokeWidth={2.5} />
+                        <div className="p-2 bg-[#24233C] rounded-lg">
+                            <Lock size={18} className="text-[#FFFFFF]" strokeWidth={2.5} />
                         </div>
-                        <h2 className="text-lg font-black text-[#2D2B28] uppercase tracking-wide">Security</h2>
+                        <h2 className="text-lg font-bold text-[#24233C] ">Security</h2>
                     </div>
 
                     <div className="space-y-3">
                         <input
                             type="password"
                             placeholder="Current password"
-                            className="w-full text-base px-4 py-3 bg-[#FAF5EE] border-2 border-[#2D2B28] rounded-xl focus:outline-none focus:shadow-[4px_4px_0px_0px_#2D2B28] placeholder:text-[#2D2B28]/40 text-[#2D2B28] font-bold transition-all"
+                            className="w-full text-base px-4 py-3 bg-[#F8F8FC] border border-[#e6e5ee] rounded-xl focus:outline-none focus: placeholder:text-[#24233C]/40 text-[#24233C] font-bold transition-all"
                             value={oldPassword}
                             onChange={(e) => setOldPassword(e.target.value)}
                         />
@@ -120,7 +120,7 @@ export default function Profile() {
                         <input
                             type="password"
                             placeholder="New password"
-                            className="w-full text-base px-4 py-3 bg-[#FAF5EE] border-2 border-[#2D2B28] rounded-xl focus:outline-none focus:shadow-[4px_4px_0px_0px_#2D2B28] placeholder:text-[#2D2B28]/40 text-[#2D2B28] font-bold transition-all"
+                            className="w-full text-base px-4 py-3 bg-[#F8F8FC] border border-[#e6e5ee] rounded-xl focus:outline-none focus: placeholder:text-[#24233C]/40 text-[#24233C] font-bold transition-all"
                             value={newPassword}
                             onChange={(e) => setNewPassword(e.target.value)}
                             onKeyPress={(e) => e.key === "Enter" && !changing && changePassword()}
@@ -128,36 +128,36 @@ export default function Profile() {
                     </div>
 
                     <motion.button
-                        whileHover={{ scale: 1.02, y: -2, boxShadow: "4px 4px 0px 0px #2D2B28" }}
-                        whileTap={{ scale: 0.98, y: 0, boxShadow: "0px 0px 0px 0px #2D2B28" }}
+                        whileHover={{ scale: 1.02, y: -2 }}
+                        whileTap={{ scale: 0.98, y: 0 }}
                         onClick={changePassword}
                         disabled={changing}
-                        className="w-full px-6 py-4 text-sm bg-[#4ECDC4] border-2 border-[#2D2B28] rounded-xl shadow-[2px_2px_0px_0px_#2D2B28] transition-all text-[#2D2B28] font-black uppercase tracking-wide disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none disabled:translate-y-0"
+                        className="w-full px-6 py-4 text-sm bg-[#C6BFFA] border border-[#e6e5ee] rounded-xl  transition-all text-[#24233C] font-bold  disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none disabled:translate-y-0"
                     >
                         {changing ? "Saving..." : "Update Password"}
                     </motion.button>
 
-                    <div className="border-t-2 border-[#2D2B28]/10 pt-4 mt-4">
+                    <div className="border-t-2 border-[#24233C]/10 pt-4 mt-4">
                         {showDeleteConfirm ? (
                             <div className="space-y-4">
-                                <div className="p-4 rounded-xl bg-[#E8503A]/10 border-2 border-[#E8503A]">
-                                    <p className="text-sm text-[#E8503A] font-bold text-center">Are you sure? This cannot be undone.</p>
+                                <div className="p-4 rounded-xl bg-[#BD3654]/10 border-2 border-[#BD3654]">
+                                    <p className="text-sm text-[#BD3654] font-bold text-center">Are you sure? This cannot be undone.</p>
                                 </div>
                                 <div className="flex gap-3">
                                     <motion.button
-                                        whileHover={{ scale: 1.02, y: -2, boxShadow: "2px 2px 0px 0px #2D2B28" }}
-                                        whileTap={{ scale: 0.98, y: 0, boxShadow: "0px 0px 0px 0px #2D2B28" }}
+                                        whileHover={{ scale: 1.02, y: -2 }}
+                                        whileTap={{ scale: 0.98, y: 0 }}
                                         onClick={deleteAccount}
                                         disabled={deleting}
-                                        className="flex-1 px-4 py-3 text-sm bg-[#E8503A] border-2 border-[#2D2B28] rounded-xl shadow-[2px_2px_0px_0px_#2D2B28] transition-all text-white font-black uppercase disabled:opacity-50"
+                                        className="flex-1 px-4 py-3 text-sm bg-[#BD3654] border border-[#e6e5ee] rounded-xl  transition-all text-white font-bold disabled:opacity-50"
                                     >
                                         {deleting ? "..." : "Yes, Delete"}
                                     </motion.button>
                                     <motion.button
-                                        whileHover={{ scale: 1.02, y: -2, boxShadow: "2px 2px 0px 0px #2D2B28" }}
-                                        whileTap={{ scale: 0.98, y: 0, boxShadow: "0px 0px 0px 0px #2D2B28" }}
+                                        whileHover={{ scale: 1.02, y: -2 }}
+                                        whileTap={{ scale: 0.98, y: 0 }}
                                         onClick={() => !deleting && setShowDeleteConfirm(false)}
-                                        className="flex-1 px-4 py-3 text-sm bg-[#FAF5EE] border-2 border-[#2D2B28] rounded-xl shadow-[2px_2px_0px_0px_#2D2B28] transition-all text-[#2D2B28] font-black uppercase"
+                                        className="flex-1 px-4 py-3 text-sm bg-[#F8F8FC] border border-[#e6e5ee] rounded-xl  transition-all text-[#24233C] font-bold uppercase"
                                     >
                                         Cancel
                                     </motion.button>
@@ -168,7 +168,7 @@ export default function Profile() {
                                 whileHover={{ scale: 1.02 }}
                                 whileTap={{ scale: 0.98 }}
                                 onClick={() => setShowDeleteConfirm(true)}
-                                className="w-full flex items-center justify-center gap-2 px-6 py-3 text-sm border-2 border-transparent hover:border-[#E8503A] rounded-xl text-[#E8503A]/80 hover:text-[#E8503A] hover:bg-[#E8503A]/5 font-black uppercase transition-all"
+                                className="w-full flex items-center justify-center gap-2 px-6 py-3 text-sm border-2 border-transparent hover:border-[#BD3654] rounded-xl text-[#BD3654]/80 hover:text-[#BD3654] hover:bg-[#BD3654]/5 font-bold transition-all"
                             >
                                 <Trash2 size={16} strokeWidth={2.5} />
                                 Delete Account
@@ -183,8 +183,8 @@ export default function Profile() {
                                 animate={{ opacity: 1, height: "auto" }}
                                 exit={{ opacity: 0, height: 0 }}
                                 className={`p-4 rounded-xl text-sm font-bold text-center border-2 ${status.includes("successfully")
-                                        ? "bg-[#E6F9F5] border-[#2D2B28] text-[#2D2B28] shadow-[2px_2px_0px_0px_#2D2B28]"
-                                        : "bg-[#E8503A] border-[#2D2B28] text-white shadow-[2px_2px_0px_0px_#2D2B28]"
+                                        ? "bg-[#EFECFF] border-[#24233C] text-[#24233C] "
+                                        : "bg-[#BD3654] border-[#24233C] text-white "
                                     }`}
                             >
                                 {status}
