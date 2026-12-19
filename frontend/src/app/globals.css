@@ -1,26 +1,164 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #24233c;
+  --muted: #6a6981;
+  --purple: #6250ce;
+  --line: #e6e5ee;
+  --lilac: #efecff;
+}
+body { background: #f8f8fc; color: var(--ink); font: 15px/1.5 "DM Sans Variable", sans-serif }
+button, a, input[type=checkbox], summary { cursor: pointer }
+button:disabled { cursor: default; opacity: .6 }
+button, .primary, .link, .row, h2, .date, nav, .entry, .task label, .between, .mast .wrap { display:flex; align-items:center; gap:10px }
+button, .primary, .link, a { font-weight: 600; font-size: 14px }
+button, .primary { justify-content:center; transition: background .15s, color .15s }
+button:hover:enabled, a:hover, .link { color: var(--purple) }
+:focus-visible { outline: 3px solid #a99bf8; outline-offset: 3px }
+.primary { background: var(--purple); color:white; border-radius:11px; padding:12px 20px; width:fit-content; gap:7px }
+.primary:hover:enabled, a.primary:hover { background:#5140b9; color:white }
+.wrap { width: min(1100px,92%); margin:auto }
+.mast { background:white; border-bottom:1px solid var(--line) }
+.mast .wrap, .between { justify-content:space-between }
+.mast .wrap { min-height:78px }
+.brand { font-size:25px; letter-spacing:-1.2px; font-weight:800; gap:8px }
+.brand svg, h2 svg, .entry svg { color:var(--purple) }
+nav { gap:5px }
+nav button { color:var(--muted); border-radius:10px; padding:11px 16px; gap:8px }
+nav [aria-current], nav button:hover { background:var(--lilac); color:var(--purple) }
+.mast .row:not(.brand) { gap:23px }
+.mast .primary { padding:10px 18px }
+main.wrap { padding:30px 0 65px }
+.hero { border-radius:22px; background:linear-gradient(90deg,#e8e5ff 28%,transparent 56%),url(/dusk.svg) right center / 100% 100% no-repeat; padding:34px 42px; margin-bottom:24px }
+.date { font-weight:550; font-size:14px; color:#514979; min-height:21px }
+h1 { font-size:clamp(32px,4vw,46px); line-height:1.12; font-weight:730; letter-spacing:-.05em }
+.hero h1 { margin:10px 0 24px }
+.heading { margin-bottom:24px }
+
+
+.desk, .notegrid, .tools { display:grid; gap:22px; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) }
+.panel, dialog, .schedule { background:white; border:1px solid var(--line); border-radius:19px; padding:25px 28px; box-shadow:0 3px 7px #26205d05 }
+h2 { font-weight:700; font-size:21px; letter-spacing:-.035em; line-height:1.25 }
+h2 svg { width:22px; flex-shrink:0 }
+.count, .muted, .empty { font-size:13px; color:var(--muted) }
+.count { padding:4px 10px; border-radius:10px; font-weight:600; background:var(--lilac); color:#5644b6 }
+.empty { padding:30px 0; text-align:center }
+.entry { background:#fafafe; border:1px solid var(--line); border-radius:11px; padding:9px 14px; width:100%; min-width:0; font-size:14px; min-height:45px; margin:18px 0 6px }
+.entry:focus-within { border-color:var(--purple) }
+.entry input { outline:none; min-width:0; flex:1 }
+.entry button { padding:5px; background:var(--lilac); border-radius:8px; margin:-4px -6px }
+.tasklist { max-height:264px; overflow:auto }
+.task { padding:7px 0; min-height:49px; font-weight:500 }
+.task + .task { border-top:1px solid #efeff6 }
+.task label { cursor:pointer; gap:13px; overflow-wrap:anywhere }
+.task input { accent-color:var(--purple); width:18px; height:18px; flex:none }
+.task input:checked + span { text-decoration:line-through; color:var(--muted) }
+.task button { color:#9695a8; padding:8px }
+.task button:hover, .danger, [role=alert] { color:#b3314d }
+.modes { display:flex; background:#f4f3f9; border-radius:11px; margin:22px 0 15px; padding:4px }
+.modes button { flex:1; font-size:13px; padding:8px 0; color:var(--muted); border-radius:8px }
+.modes [aria-pressed=true] { background:white; color:var(--purple); box-shadow:0 1px 5px #16144d1c; opacity:1 }
+.digits { font-size:clamp(64px,6vw,82px); line-height:1.42; text-align:center; letter-spacing:-.055em; font-weight:650; font-variant-numeric:tabular-nums }
+.timer .row { justify-content:center; margin-top:15px }
+.timer .primary { width:150px; font-size:15px }
+.reset { border:1px solid var(--line); border-radius:11px; width:46px; height:46px }
+.recent { margin:32px 0 17px }
+.notegrid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px }
+.note { display:block; text-align:left; padding:20px; overflow-wrap:anywhere; font-weight:400; color:var(--muted) }
+.note:hover { border-color:#b5abea }
+.note strong { display:block; color:var(--ink); margin:12px 0 5px; font-size:17px; letter-spacing:-.025em }
+.file { padding:8px; width:38px; height:38px; border-radius:11px; background:var(--lilac); color:var(--purple) }
+.tone1 { background:#fff0dc; color:#b86517 }
+.tone2 { background:#dff6ee; color:#268266 }
+.tools .entry { margin:0 0 20px; background:white }
+dialog { margin:auto; width:min(94%,640px); color:inherit; overflow-wrap:anywhere; max-height:90dvh }
+dialog::backdrop { background:#1e184a60; backdrop-filter:blur(3px) }
+dialog input[type=file] { max-width:100%; font-size:13px; margin-top:10px }
+::file-selector-button { color:var(--purple); font-weight:600; cursor:pointer; margin-right:10px }
+.result, .source { white-space:pre-wrap; overflow-wrap:anywhere; margin:16px 0 }
+.result { padding:16px; border-radius:12px; background:var(--lilac) }
+.actions { flex-wrap:wrap; gap:18px; margin-top:24px }
+.actions button:last-child { margin-left:auto }
+details, dialog .muted, [role=alert] { margin-top:15px }
+.schedule { padding:0; max-height:68dvh; overflow:auto }
+.schedule table { width:100%; border-collapse:separate; border-spacing:0; font-size:14px }
+.schedule th { background:#f1effb; padding:14px; position:sticky; left:0 }
+.schedule thead th { top:0; z-index:1 }
+.schedule thead th:first-child { z-index:2 }
+.schedule td { border:solid var(--line); border-width:0 1px 1px 0; min-width:105px }
+.schedule button { width:100%; min-height:54px; padding:6px; overflow-wrap:anywhere; color:var(--purple) }
+.schedule button:hover, .schedule button:not(:empty) { background:var(--lilac) }
+@media(max-width:850px) {
+  .mast .wrap { flex-wrap:wrap; padding:14px 0 8px }
+  nav { order:3; width:100%; justify-content:center }
+  .desk, .tools { grid-template-columns:1fr; gap:16px }
+  .hero { padding:26px }
+  .panel { padding:21px }
+  .tools { gap:0 }
+  .notegrid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+
+}
+@media(max-width:600px) {
+  .brand { font-size:21px; gap:5px }
+  .brand svg { width:26px }
+  .mast .row:not(.brand) { gap:12px }
+  .mast a:not(.brand) { font-size:13px }
+  .mast .primary { padding:9px 11px }
+  nav button { flex:1; padding:10px 3px; gap:5px; font-size:13px }
+  nav button svg { width:15px }
+  nav:has(button:nth-child(4)) button { flex-direction:column }
+  main.wrap { padding-top:16px }
+  .hero { background-size:100% 63%, 660px 63%; background-position:right bottom; background-image:linear-gradient(#e8e5ff,transparent 42%),url(/dusk.svg); padding:20px; min-height:220px }
+  .hero h1 { margin:6px 0 14px; font-size:30px }
+  .hero .primary { padding:10px 14px }
+  .notegrid { grid-template-columns:1fr }
+  .panel, dialog { padding:18px }
+
+  .entry { font-size:16px }
+  .modes button { font-size:12px }
+  h2 { font-size:19px; gap:7px }
+  .actions { gap:12px }
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.landing { background:white; min-height:100dvh }
+.landing .mast { border:none }
+.welcome { text-align:center; padding-top:clamp(60px,9vh,115px); background:linear-gradient(white,#e9e8ff 35%,#c8c6fc 66%) }
+.welcome h1 { font-size:clamp(50px,6.3vw,94px); line-height:1.04; letter-spacing:-.064em; text-wrap:balance; padding:0 15px }
+.welcome p { max-width:555px; margin:22px auto 30px; font-size:clamp(17px,1.45vw,21px); color:#545273; padding:0 15px; text-wrap:balance }
+.welcome .primary { margin:auto; padding:15px 24px; font-size:16px; gap:12px; position:relative; z-index:1 }
+.landscape { height:31vw; background:url(/dusk.svg) right bottom / 155% 100% no-repeat; margin-top:-3vw; mask-image:linear-gradient(transparent,black 10%) }
+.benefits { display:grid; grid-template-columns:repeat(3,1fr); gap:6%; padding:52px 0 60px }
+.benefits article { display:grid; grid-template-columns:30px 1fr; column-gap:12px; align-content:start }
+.benefits svg { color:var(--purple) }
+.benefits p { grid-column:2; margin-top:9px; color:var(--muted); line-height:1.65 }
+@media(max-width:760px) {
+  .landing .mast .wrap { padding-bottom:14px }
+  .landscape { height:clamp(190px,40vw,300px); background-size:max(200%,950px) 100%; background-position:90% bottom; margin-top:5px }
+  .benefits { grid-template-columns:1fr; gap:28px; padding:36px 12px }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.notebook { min-height:100dvh; background:white; overflow-wrap:anywhere }
+.notebook header { position:sticky; top:0; z-index:2; border-bottom:1px solid var(--line); background:white }
+.notebook header .wrap { width:94%; min-height:72px; max-width:1480px }
+.notebook header .row { gap:20px }
+.paper { width:min(850px,90%); margin:auto; padding:clamp(32px,7vh,88px) 0 12vh }
+.paper textarea { display:block; width:100%; field-sizing:content; resize:vertical; caret-color:var(--purple); border:0 }
+.paper textarea:focus { outline:none }
+.noteTitle { font-size:clamp(32px,4vw,48px); font-weight:720; line-height:1.2; letter-spacing:-.045em; min-height:1.25em; resize:none!important }
+.noteBody { min-height:60dvh; font-size:18px; line-height:1.8; margin-top:24px }
+.writingTools { display:flex; align-items:center; gap:14px 24px; padding:18px 0; border-bottom:1px solid var(--line); margin-bottom:18px; flex-wrap:wrap }
+.writingTools .muted { margin-right:auto }
+.attach { position:relative; display:flex; gap:8px; align-items:center; font-size:14px; font-weight:600 }
+.attach input { position:absolute; inset:0; width:100%; opacity:0; cursor:pointer }
+.attach:focus-within { outline:2px solid var(--purple) }
+.paper summary { font-weight:650; margin-bottom:10px }
+@media(max-width:600px) {
+  .notebook header .row { gap:12px }
+  .notebook header .primary { padding:10px 14px }
+  .notebook .status { position:absolute; right:5%; top:78px; font-size:12px }
+  .paper { padding-top:46px }
+  .writingTools { gap:14px }
+  .writingTools .muted { width:100% }
+  .writingTools button,.attach { gap:4px; font-size:13px }
+  .noteBody { font-size:17px }
 }
