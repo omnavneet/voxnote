@@ -1,8 +1,7 @@
 import { ddb } from "../config/dynamodb.js";
-import { PutCommand, QueryCommand, GetCommand, DeleteCommand } from "@aws-sdk/lib-dynamodb";
+import { PutCommand, UpdateCommand, QueryCommand, GetCommand, DeleteCommand } from "@aws-sdk/lib-dynamodb";
 import { randomUUID } from "crypto";
 
-const notes = new Map();
 const TABLE = "Notes";
 
 export async function createNote(userId, data) {
@@ -32,6 +31,21 @@ export async function createNote(userId, data) {
   return note;
 }
 
+
+export async function updateNote(userId, noteId, { title, content, summary }) {
+  const result = await ddb.send(new UpdateCommand({
+    TableName: TABLE,
+    Key: { userId, noteId },
+    ConditionExpression: "attribute_exists(noteId)",
+    UpdateExpression: "SET #title = :title, #content = :content, #summary = :summary, updatedAt = :now",
+    ExpressionAttributeNames: { "#title": "title", "#content": "content", "#summary": "summary" },
+    ExpressionAttributeValues: {
+      ":title": title, ":content": content, ":summary": summary || null, ":now": new Date().toISOString(),
+    },
+    ReturnValues: "ALL_NEW",
+  }));
+  return result.Attributes;
+}
 
 export async function getAllNotes(userId) {
   const result = await ddb.send(

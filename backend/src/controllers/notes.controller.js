@@ -1,6 +1,5 @@
-import { getAllNotes, createNote, getNoteById, deleteNote } from "../services/notes.store.js";
-import { summarizeGraph } from "../graphs/summarize.graph.js";
-import { summarizeAllNotes } from "../graphs/dashboardSummarize.graph.js";
+import { complete } from "../services/groq.js";
+import { getAllNotes, createNote, updateNote, getNoteById, deleteNote } from "../services/notes.store.js";
 import { deleteEmbedding, storeEmbedding } from "../services/embedding.service.js";
 import { uploadFile, deleteFile, getSignedUrl } from "../services/files.service.js";
 import { randomUUID } from "crypto";
@@ -44,13 +43,38 @@ export async function addNote(req, res) {
       summary: summary || null,
     });
 
-    // 3. Generate embedding
-    await storeEmbedding(savedNote);
-
-    res.status(201).json(savedNote);
+    res.status(201).json(await indexNote(savedNote));
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: "Failed to create note" });
+  }
+}
+
+// A search outage must not prompt a second save after DynamoDB has committed.
+async function indexNote(note) {
+  try {
+    await storeEmbedding(note);
+    return note;
+  } catch (error) {
+    console.error("Note indexing failed", error.name);
+    return { ...note, warning: "Saved. AI search may not reflect this version yet." };
+  }
+}
+
+export async function editNote(req, res) {
+  const { title, content, summary } = req.body;
+  if (typeof title !== "string" || !title.trim() || typeof content !== "string" ||
+      !content.trim() || (summary != null && typeof summary !== "string")) {
+    return res.status(400).json({ error: "Enter a title and note text." });
+  }
+  try {
+    const saved = await updateNote(req.user.sub, req.params.noteId, { title, content, summary });
+    res.json(await indexNote(saved));
+  } catch (error) {
+    if (error.name === "ConditionalCheckFailedException") {
+      return res.status(404).json({ error: "This note no longer exists." });
+    }
+    res.status(500).json({ error: "Could not save changes. Try again." });
   }
 }
 
@@ -74,25 +98,6 @@ export async function fetchNoteById(req, res) {
   }
 }
 
-export async function summarizeNote(req, res) {
-  try {
-    const { content } = req.body;
-
-    if (!content) {
-      return res.status(400).json({ error: "content is required" });
-    }
-
-    const result = await summarizeGraph.invoke({
-      text: content,
-    });
-
-    res.json({ summary: result.summary });
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ error: "Summarization failed" });
-  }
-}
-
 export async function deleteNoteById(req, res) {
   try {
     const userId = req.user.sub;
@@ -113,21 +118,14 @@ export async function deleteNoteById(req, res) {
   }
 }
 
-export async function summarizeAll(req, res) {
-  try {
-    const { content } = req.body;
-
-    if (!content) {
-      return res.status(400).json({ error: "content is required" });
-    }
-
-    const result = await summarizeAllNotes.invoke({
-      text: content,
-    });
-
-    res.json({ summary: result.summary });
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ error: "Summarization failed" });
+export async function summarizeNote(req, res) {
+  const { content, quiz } = req.body;
+  if (typeof content !== "string" || !content.trim()) {
+    return res.status(400).json({ error: "Add some note text first." });
   }
+
+  const instructions = quiz
+    ? "Write three short, numbered recall questions based only on these notes. Leave out answers."
+    : "Summarize the key concepts in these study notes in 3 to 4 short lines. Preserve important terms and formulas.";
+  res.json({ summary: await complete(instructions, content) });
 }

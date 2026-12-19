@@ -1,6 +1,6 @@
 import { pipeline } from "@xenova/transformers";
 import { getIndex } from "../config/pinecone.js";
-import { ChatGoogleGenerativeAI } from "@langchain/google-genai";
+import { complete } from "./groq.js";
 
 let embedder;
 async function getEmbedder() {
@@ -12,11 +12,6 @@ async function getEmbedder() {
   }
   return embedder;
 }
-
-const llm = new ChatGoogleGenerativeAI({
-  model: "gemini-2.5-flash",
-  apiKey: process.env.GOOGLE_API_KEY
-});
 
 export async function askRag({ question, userId }) {
   const model = await getEmbedder();
@@ -37,21 +32,9 @@ export async function askRag({ question, userId }) {
     .map(m => `- ${"content"}: ${m.metadata?.text || ""}`)
     .join("\n");
 
-  // ask LLM
-  const prompt = `
-Use the notes below to answer the question.
-If the answer is not present, say "I do not know the answer to your question".
-
-Notes:
-${context}
-
-Question: ${question}
-`;
-
-  const answer = await llm.invoke(prompt);
-
-  return {
-    answer: answer.content,
-    sources: res.matches.map(m => m.id)
-  };
+  const answer = await complete(
+    "Answer the question using only the supplied notes. If they lack the answer, say so.",
+    JSON.stringify({ context, question })
+  );
+  return { answer, sources: res.matches.map(m => m.id) };
 }

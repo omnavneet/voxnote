@@ -1,3 +1,4 @@
+import { StudyError } from "./services/groq.js";
 import express from "express";
 import "dotenv/config";
 import notesRoutes from "./routes/notes.routes.js";
@@ -35,5 +36,11 @@ app.use("/rag", ragRoutes);
 app.use("/timetable", timetableRoutes);
 app.use("/timer", timerRoutes);
 app.use("/", imagesRoutes);
+
+app.use((err, req, res, next) => {
+  if (err instanceof StudyError) return res.status(503).json({ error: err.message });
+  if (err.name === "TimeoutError") return res.status(504).json({ error: "Request timed out. Try again." });
+  next(err);
+});
 
 export default app;
