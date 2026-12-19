@@ -34,20 +34,20 @@ export default function VerifyEmailClient() {
     };
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center px-4">
+        <div className="min-h-screen bg-[#f8f8fc] py-20 flex items-center justify-center px-4">
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-md relative">
-                <a href="/sign-up" className="absolute -top-12 left-0 text-sm text-slate-400 hover:text-white">
+                <a href="/sign-up" className="absolute -top-12 left-0 text-sm text-slate-600 hover:text-violet-700">
                     ← Back
                 </a>
 
-                <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-8">
-                    <h1 className="text-2xl font-light text-white mb-2">Verify email</h1>
-                    <p className="text-sm text-slate-400 mb-8 font-light">
+                <div className="panel">
+                    <h1 className="text-2xl font-medium text-slate-900 mb-2">Verify email</h1>
+                    <p className="text-sm text-slate-600 mb-8 font-medium">
                         Enter the code sent to {email}
                     </p>
 
                     {error && (
-                        <div className="mb-4 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 text-sm">
+                        <div className="mb-4 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-700 text-sm">
                             {error}
                         </div>
                     )}
@@ -56,8 +56,8 @@ export default function VerifyEmailClient() {
                         value={code}
                         onChange={(e) => setCode(e.target.value)}
                         placeholder="Verification code"
-                        onKeyPress={(e) => e.key === 'Enter' && handleSubmit(e)}
-                        className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/20 text-white placeholder:text-slate-500 focus:outline-none focus:border-orange-500/50 transition-all font-light"
+                        onKeyDown={(e) => e.key === 'Enter' && handleSubmit(e)}
+                        className="w-full px-4 py-3 rounded-xl bg-white/5 border border-slate-200 text-slate-900 placeholder:text-slate-500 focus:outline-none focus:border-violet-500 transition-all font-medium"
                     />
 
                     <motion.button

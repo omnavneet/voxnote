@@ -42,20 +42,20 @@ export default function ConfirmPasswordClient() {
     };
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center px-4">
+        <div className="min-h-screen bg-[#f8f8fc] py-20 flex items-center justify-center px-4">
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-md relative">
-                <a href="/forgot-password" className="absolute -top-12 left-0 text-sm text-slate-400 hover:text-white">
+                <a href="/forgot-password" className="absolute -top-12 left-0 text-sm text-slate-600 hover:text-violet-700">
                     ← Back
                 </a>
 
-                <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-8">
-                    <h1 className="text-2xl font-light text-white mb-2">Reset password</h1>
-                    <p className="text-sm text-slate-400 mb-8 font-light">
+                <div className="panel">
+                    <h1 className="text-2xl font-medium text-slate-900 mb-2">Reset password</h1>
+                    <p className="text-sm text-slate-600 mb-8 font-medium">
                         Enter the code sent to {email}
                     </p>
 
                     {error && (
-                        <div className="mb-4 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 text-sm">
+                        <div className="mb-4 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-700 text-sm">
                             {error}
                         </div>
                     )}
@@ -65,7 +65,7 @@ export default function ConfirmPasswordClient() {
                             value={code}
                             onChange={(e) => setCode(e.target.value)}
                             placeholder="Verification code"
-                            className="w-full px-4 py-3 rounded-xl bg-white/5 text-white"
+                            className="w-full px-4 py-3 rounded-xl border border-slate-200 text-slate-900"
                         />
 
                         <input
@@ -73,7 +73,7 @@ export default function ConfirmPasswordClient() {
                             value={newPassword}
                             onChange={(e) => setNewPassword(e.target.value)}
                             placeholder="New password"
-                            className="w-full px-4 py-3 rounded-xl bg-white/5 text-white"
+                            className="w-full px-4 py-3 rounded-xl border border-slate-200 text-slate-900"
                         />
 
                         <motion.button
@@ -81,7 +81,7 @@ export default function ConfirmPasswordClient() {
                             whileTap={{ scale: 0.98 }}
                             onClick={handleSubmit}
                             disabled={loading}
-                            className="w-full py-3 bg-orange-500/10 border border-orange-500/30 text-orange-400 rounded-xl disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="primary !w-full"
                         >
                             {loading ? "Resetting..." : "Reset Password"}
                         </motion.button>

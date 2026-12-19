@@ -39,60 +39,60 @@ export default function SignUp() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center px-4">
-      <div className="fixed inset-0 bg-gradient-radial from-orange-500/5 via-transparent to-transparent pointer-events-none" />
+    <div className="min-h-screen bg-[#f8f8fc] py-20 flex items-center justify-center px-4">
+
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         className="w-full max-w-md relative"
       >
-        <a href="/" className="absolute -top-12 left-0 text-sm text-slate-400 hover:text-white transition-colors">
+        <a href="/" className="absolute -top-12 left-0 text-sm text-slate-600 hover:text-violet-700 transition-colors">
           ← Back
         </a>
 
-        <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-8">
-          <h1 className="text-2xl font-light text-white mb-2">Create account</h1>
-          <p className="text-sm text-slate-400 mb-8 font-light">Get started with VoxNote</p>
+        <div className="panel">
+          <h1 className="text-2xl font-medium text-slate-900 mb-2">Create account</h1>
+          <p className="text-sm text-slate-600 mb-8 font-medium">Get started with VoxNote</p>
 
           {error && (
-            <div className="mb-4 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 text-sm">
+            <div className="mb-4 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-700 text-sm">
               {error}
             </div>
           )}
 
           <div className="space-y-4">
             <div>
-              <label className="block text-sm text-slate-400 mb-2 font-light">Email</label>
+              <label className="block text-sm text-slate-600 mb-2 font-medium">Email</label>
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-xl text-white placeholder:text-slate-500 focus:outline-none focus:border-orange-500/50 transition-all font-light"
+                className="w-full px-4 py-3 bg-white/5 border border-slate-200 rounded-xl text-slate-900 placeholder:text-slate-500 focus:outline-none focus:border-violet-500 transition-all font-medium"
               />
             </div>
 
             <div>
-              <label className="block text-sm text-slate-400 mb-2 font-light">Password</label>
+              <label className="block text-sm text-slate-600 mb-2 font-medium">Password</label>
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-xl text-white placeholder:text-slate-500 focus:outline-none focus:border-orange-500/50 transition-all font-light"
+                className="w-full px-4 py-3 bg-white/5 border border-slate-200 rounded-xl text-slate-900 placeholder:text-slate-500 focus:outline-none focus:border-violet-500 transition-all font-medium"
               />
             </div>
 
             <div>
-              <label className="block text-sm text-slate-400 mb-2 font-light">Confirm Password</label>
+              <label className="block text-sm text-slate-600 mb-2 font-medium">Confirm Password</label>
               <input
                 type="password"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="••••••••"
-                onKeyPress={(e) => e.key === 'Enter' && handleSubmit(e)}
-                className="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-xl text-white placeholder:text-slate-500 focus:outline-none focus:border-orange-500/50 transition-all font-light"
+                onKeyDown={(e) => e.key === 'Enter' && handleSubmit(e)}
+                className="w-full px-4 py-3 bg-white/5 border border-slate-200 rounded-xl text-slate-900 placeholder:text-slate-500 focus:outline-none focus:border-violet-500 transition-all font-medium"
               />
             </div>
 
@@ -101,7 +101,7 @@ export default function SignUp() {
               whileTap={{ scale: 0.98 }}
               onClick={handleSubmit}
               disabled={loading}
-              className="w-full py-3 bg-orange-500/10 border border-orange-500/30 hover:bg-orange-500/20 text-orange-400 rounded-xl transition-all font-light hover:cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="primary !w-full"
             >
               {loading ? "Creating Account..." : "Create Account"}
             </motion.button>
@@ -109,7 +109,7 @@ export default function SignUp() {
 
           <p className="text-center mt-6 text-sm text-slate-500">
             Already have an account?{" "}
-            <a href="/sign-in" className="text-orange-400 hover:text-orange-300 font-light transition-colors">
+            <a href="/sign-in" className="text-[#6250ce] hover:underline font-medium transition-colors">
               Sign in
             </a>
           </p>
