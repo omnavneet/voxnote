@@ -1,5 +1,5 @@
 import { ddb } from "../config/dynamodb.js";
-import { PutCommand, QueryCommand, DeleteCommand,} from "@aws-sdk/lib-dynamodb";
+import { PutCommand, QueryCommand, DeleteCommand, UpdateCommand} from "@aws-sdk/lib-dynamodb";
 
 const TABLE = "Tasks";
 
@@ -35,4 +35,14 @@ export async function deleteTask(userId, taskId) {
             Key: { userId, taskId },
         })
     );
+}
+
+export async function setCompleted(userId, taskId, completed) {
+  await ddb.send(new UpdateCommand({
+    TableName: TABLE,
+    Key: { userId, taskId },
+    UpdateExpression: "SET completed = :done",
+    ExpressionAttributeValues: { ":done": completed },
+    ConditionExpression: "attribute_exists(taskId)",
+  }));
 }
